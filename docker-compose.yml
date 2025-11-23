@@ -1,0 +1,66 @@
+version: "3.8"
+
+services:
+  # ---------------------------
+  # 1. MONGO DATABASE
+  # ---------------------------
+  mongo:
+    image: mongo:latest
+    container_name: saludplus-mongo
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpass
+      MONGO_INITDB_DATABASE: epsdb
+    volumes:
+      - ./mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+      - mongo-data:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - saludnet
+
+  # ---------------------------
+  # 2. BACKEND (Node.js)
+  # ---------------------------
+  backend:
+    build: ./backend
+    container_name: saludplus-backend
+    restart: always
+    depends_on:
+      - mongo
+    environment:
+      MONGO_URL: mongodb://root:rootpass@mongo:27017/epsdb?authSource=admin
+    ports:
+      - "3000:3000"
+    networks:
+      - saludnet
+
+  # ---------------------------
+  # 3. FRONTEND (Nginx)
+  # ---------------------------
+  frontend:
+    image: nginx:latest
+    container_name: saludplus-frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    networks:
+      - saludnet
+
+# ---------------------------
+# NETWORK
+# ---------------------------
+networks:
+  saludnet:
+    driver: bridge
+
+# ---------------------------
+# VOLUMES
+# ---------------------------
+volumes:
+  mongo-data:

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Acerca de - SaludPlus</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+<div id="navbar-container"></div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card p-4">
+                <h2 class="fw-bold text-primary mb-3">Acerca de SaludPlus EPS</h2>
+                <p>Esta plataforma fue diseñada para optimizar los procesos de una EPS, permitiendo a médicos y pacientes gestionar citas, historiales clínicos y notificaciones en tiempo real.</p>
+
+                <h5 class="fw-bold mt-4">Manual rápido</h5>
+                <ol class="mt-2">
+                    <li><strong>Dashboard:</strong> resumen de métricas, próximas citas y accesos rápidos.</li>
+                    <li><strong>Afiliados:</strong> solo médicos pueden registrar/editar afiliados, buscar por nombre/documento.</li>
+                    <li><strong>Citas:</strong> los médicos crean y gestionan citas; los pacientes pueden enviar solicitudes y revisar su agenda.</li>
+                    <li><strong>Historial:</strong> los médicos documentan consultas y adjuntan documentos; los pacientes consultan su línea de tiempo.</li>
+                    <li><strong>Perfil:</strong> ambos roles pueden actualizar sus datos, foto y contraseña.</li>
+                </ol>
+
+                <div class="mt-4">
+                    <h5 class="fw-bold text-primary">Seguridad y prevención XSS</h5>
+                    <p>
+                        Este demo incluye un bloque educativo donde explicamos qué es un ataque XSS (reflejado, almacenado y basado en DOM)
+                        y mostramos ejemplos visuales. Puedes probar escribiendo etiquetas HTML o scripts en los formularios reales
+                        (Afiliados, Citas o Historial); el sistema sanitiza la entrada, la valida en el servidor y te muestra el texto
+                        plano para evidenciar cómo se neutraliza en tiempo real.
+                    </p>
+                    <p class="mb-0 text-muted">
+                        También se documentan las cookies utilizadas: la sesión segura que protege los módulos internos y la preferencia
+                        de tema (claro/oscuro) que se guarda localmente para mantener tu experiencia personalizada.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card p-4">
+                <h4 class="fw-bold text-primary mb-3">Datos de contacto</h4>
+                <p class="mb-1"><i class="bi bi-envelope"></i> soporte@saludplus.com</p>
+                <p class="mb-1"><i class="bi bi-telephone"></i> +57 300 123 4567</p>
+                <p class="mb-4"><i class="bi bi-geo-alt"></i> Calle 123 #45-67, Bogotá</p>
+
+                <h5 class="fw-bold">Tour del sistema</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">1. Inicia sesión con tu rol.</li>
+                    <li class="list-group-item">2. Recorre el dashboard para ver indicadores.</li>
+                    <li class="list-group-item">3. Ve a Citas para agendar o revisar solicitudes.</li>
+                    <li class="list-group-item">4. Usa Historial para documentar o consultar registros.</li>
+                    <li class="list-group-item">5. Personaliza tu perfil y activa las notificaciones.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module">
+import { renderNavbar } from "./js/navbarLoader.js";
+await renderNavbar();
+</script>
+</body>
+</html>

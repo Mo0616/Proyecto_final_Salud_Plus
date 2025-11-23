@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container-fluid">
+
+    <a class="navbar-brand fw-bold" href="index.html">
+        SALUDPLUS EPS
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menuNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-2" id="nav-items">
+
+        <!-- Menú dinámico según rol -->
+
+      </ul>
+      <div class="d-flex align-items-center gap-2 ms-lg-3 flex-wrap">
+        <div class="dropdown">
+          <button class="btn btn-outline-light rounded-circle position-relative" id="notifDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-bell"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" id="notif-count">
+              0
+            </span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end p-0 shadow" aria-labelledby="notifDropdown" style="min-width:320px;">
+            <div class="p-3 border-bottom">
+              <div class="d-flex justify-content-between align-items-center">
+                <strong>Notificaciones</strong>
+                <small class="text-muted" id="notif-subtitle">Recientes</small>
+              </div>
+            </div>
+            <div id="notif-list" style="max-height:320px; overflow:auto;">
+              <div class="p-3 text-muted text-center">Sin notificaciones</div>
+            </div>
+          </div>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+        <button class="btn btn-outline-light btn-sm fw-semibold" type="button" onclick="logout()">
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+
+  </div>
+</nav>
